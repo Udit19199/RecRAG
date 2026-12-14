@@ -168,7 +168,7 @@ Content:
   defined once in the deck, on the first slide that shows it, in one short grey line; no
   "Closest in meaning = semantic similarity" line; no grey how-to-read footers except one
   on slide 05 ("Bar: average of 3 repeats. Small numbers: lowest–highest repeat.");
-  "What we found" has six points, one detail line each, and a one-line "For HPE".
+  "What we found" has six points, one detail line each; never a "For HPE" line.
 - Forced answers (2026-11-28, `runs/selection/runs/matched/`): with no chunks and
   "Insufficient Information" forbidden, the model answers 76.8% (comparison) and
   78.7% (temporal) right, so answered right on these yes/no questions mostly shows
