@@ -278,6 +278,13 @@ frameworks. Use direct inspection for verification.
 
 ## Critical Constraints
 
+- Research-grade: nothing in the methodology may be questionable. Every dataset holds 500 questions, not 250.
+- Every experiment, the OpenAI ones included, runs through Relay, never a direct provider key.
+- Two measures only, both judged by Claude Haiku: answered right, and gold facts at three thresholds. No exact-match numbers. The judge stands; human validation is not raised again.
+- Reasoning effort is not controlled, so mixed reasoning-token behaviour alone is no reason to rerun cells.
+- Before reusing the MultiHop-RAG graph-off claim, check the one-repeat and three-repeat comparisons separately: the one-repeat gain did not hold.
+- Cite a number only after checking it against `runs/` or the experiment source named here.
+- Paper format: IEEE template, tables over text, one table per dataset, no em dashes.
 - **Do not move API keys into `config.toml`** — `OPENAI_API_KEY` and `LLAMA_CLOUD_API_KEY` live in `.env`. Pass LangChain OpenAI chat and embedding models directly; `config.toml` `[llm]`/`[embedding]` `model` is a plain OpenAI model id (for chat, use `gpt-6-luna`). There is no provider switch. Future PDF approaches must use LlamaCloud's LlamaParse exclusively.
 - **Only `gpt-6-luna` may be used as the GPT model** — use it for extraction, retrieval, answers, fallbacks, CLI flags, and benchmark scripts, with the configured `medium` reasoning effort. Do not use any other GPT model. Use the Responses API for every OpenAI generation call.
 - Adapter timeouts come from `config.toml`, not hardcoded.
