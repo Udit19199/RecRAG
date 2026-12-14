@@ -227,7 +227,7 @@ Excalidraw MCP quirks:
 
 Steps for any deck change:
 1. Back up once per working day, not per change: `excalidraw scenes content get
-   5KJVp4wI32J --out ~/Workspace/HPE/deck-backups/Experiments-<YYYYMMDD>.json`.
+   5KJVp4wI32J --out ~/Documents/Work/HPE/RecRAG/backups/Experiments-<YYYYMMDD>.json`.
    If today's file is already there, use it. After a change lands, delete snapshots
    older than the newest 14. One per day is enough because the scene keeps the
    slides it no longer shows as `isDeleted: true` frames.
