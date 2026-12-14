@@ -132,8 +132,7 @@ Content:
 - Slides carry no takeaway subtitles, footnotes or commentary and no "What we
   tested" overview: a title, the setup legend and the charts.
 - No presenter (speaker) notes on any slide (Udit, 2026-11-27); `deckops.call`
-  strips any a builder writes. Detail lives in `runs/` and the paper. The
-  notes as of 27 Nov are kept in `~/Workspace/HPE/work/deck_presenter_notes_2026-11-27.json`.
+  strips any a builder writes.
 - A new run joins the slides beside the older runs, whose results stay.
 - Wording: "changes", not "fixes"; "previous run" and "latest run", never
   dates or a timeline. Plain words a non-specialist can follow; explain any
@@ -211,42 +210,10 @@ Charts:
   invisible box). Break lines on purpose: no orphan words, no accidental third
   line, no overlap with other elements.
 
-Helpers in `~/Workspace/HPE/diagrams/` (outside the repo):
-- `deckops.py`: MCP client (`call`, `send`), `scene()` (live elements),
-  `moves()` (moves elements, skipping bound text), `place(order)` (lays frames
-  out left to right and renames them), `restore_offsets(backup)` (puts
-  elements back at their in-frame offsets from a backup).
-- `results_v2.py types|other|changed|q747`: rebuilds slides 08, 12-13 (two types
-  per slide; HotpotQA pooled) and 15-16 from run data. Its `order` predates
-  slides 09-10; renumber with `nograph_slides.py order` instead.
-  `nograph_slides.py s09|s10` builds slides 09-10. It reuses
-  `chart2.py` (the reference chart style: `results_slides.py`'s `chart()` plus
-  the repeat range labels) and `results_slides.py`'s `reset(fid)`.
-- `prompts_pack.py dry|build`: the prompt slides (03-04, 06-07). Prompts are
-  packed at size 26 into as few slides as fit, each under a numbered heading
-  that says what the prompt is for. Prompt text comes from `split_slides.py`
-  (`PROMPT_SLIDES`); its `check` confirms it still matches the sources.
-- `fill_slides.py s01|s06|s16`: slide 01's previous-run row, the judging rows
-  on 05 and the next-phase table. `repeat_slide.py build`: slide 11.
-- `rework.py short|found3|strip08|strip12|strip23`: slide 03 (short answer), slide 17
-  (what we found) and the subtitle removals (names keep the pre-27 Nov numbers).
-  `story_slides.py dschunks|sorder|guessing|chunks` build slides 16, 09, 11, 08.
 - Fill each slide: no large empty band at the bottom or beside a column.
 - Text slides: headings do the work, one short line per point, no filled
   coloured cards (neutral greys; orange/blue only as thin run markers), each
   fact once in the deck; detail stays in `runs/` and the paper.
-- `declutter_a.py s02|s05|s09` and `declutter_13_14.py` build slides 02, 05,
-  11, 15 and 16 in that style (script names keep the old numbers).
-- `newslides.py` (`stacked_chart`, `new_frame`, `delete`, `by_name`) and
-  `two_run_slides.py cost`: other builders. `two_run_slides.py` uses the right
-  method order; `newslides.py` still has Agentic last, and its `stab` builds the
-  retired stability slide; fix the order before reusing it.
-- `method_slides.py`: prompt sources (`split_agent`, `cypher_bands`, ...),
-  drawing helpers (`S`, `table`) and `clear <frame prefix>`. Its `s1|s2|s3|s10`
-  build the old tall slides; do not use them.
-- `xmcp.py` reads the CLI's saved login: an API key or, since CLI v1, an OAuth
-  access token that expires after about an hour; run `excalidraw whoami` first
-  to refresh it.
 
 Excalidraw MCP quirks:
 1. Moving a bound text makes the server re-derive its container's position.
@@ -286,24 +253,6 @@ Machine limits, the run spec and monitoring come from the global `long-runs` ski
 5. Judge every answered question. A run is "complete" only when its judging is. When limits are tight, judge the cells the paper tables use first, in table order.
 6. Report when the grid finishes: the two measures, as percentages, split by question type.
 7. Commit and push the results with `runs/RESULTS.md` and the scene updated in the same change. Copy scores and data off the VM first, and keep each run's cost and token figures.
-
-## Paper
-
-The draft is `~/Workspace/HPE/work/paper/main.tex`, on the standard IEEE template.
-
-1. Recalculate every number from the saved runs. An update adds to the paper; existing content stays unless Udit names the cut.
-2. Follow the deck's story: headline results, then the breakdowns, then judging. Finish the tables before the prose.
-3. One complete table per dataset and per measure, one number per cell. Prefer a table or chart to a paragraph, and draw each architecture.
-4. Write formally: a formal term for every internal label, short headings, all questions of a dataset as one set.
-5. Compile, render every page to an image and look at each for alignment and font size. Look up LaTeX behaviour in its docs.
-6. A separate reviewer checks that every new finding reached the paper and that the text has plain punctuation and no filler. Then show Udit the compiled PDF.
-
-Before quoting a comparison:
-
-- Match the question set, passage budget, and repeat count across the paper and deck. Label one-repeat results; use the saved mean when the comparison is meant to cover three repeats.
-- Report the configured reasoning effort separately from observed reasoning tokens. The Relay and direct API runs were not verified to give the same effective effort, and a recorded zero can also mean missing usage.
-- Recompute answer scores from the verdict stores using `runs/paper_numbers/build.py`. Some committed compact CSVs carry older answers-right flags, and some general verdict stores disagree.
-- Check that a clean checkout can rebuild any changed table. For budget-ladder cells with only settings and a summary tracked, commit compact results before relying on those cells in a reproducible table.
 
 ## Setup
 
